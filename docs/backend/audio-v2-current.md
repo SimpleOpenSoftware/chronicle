@@ -91,7 +91,7 @@ contract contains only playback offers, playback packets, and cancellation.
 
 - Wire schema: `contracts/audio/v2/proto/backend/audio_contract/v2/audio.proto`
 - Backend adapter: `backend/src/backend/controllers/audio_v2_controller.py`
-- Mobile adapter: `app/src/protocol/audioV2Socket.ts`
+- Mobile adapter: `mobile/core/src/audio_session.rs` (live WebSocket) and `mobile/core/src/segment_sync.rs` (durable HTTP segments)
 - Browser adapter: `backend/webui/src/protocol/webAudioV2Session.ts`
 
 Generated Python and TypeScript files are derived from the `.proto` file. Change the

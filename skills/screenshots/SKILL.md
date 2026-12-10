@@ -1,6 +1,6 @@
 ---
 name: screenshots
-description: Captures consistent Chronicle web or Expo screenshots with Playwright, including authenticated and dynamic routes, full-project light/dark desktop/phone reviews, safe interaction passes, browser-console diagnostics, responsive overflow checks, and resumable dated reports. Use when documenting UI, reviewing visual regressions, auditing every page, or asked to screenshot all screens.
+description: Captures consistent Chronicle web dashboard screenshots with Playwright, including authenticated and dynamic routes, full-project light/dark desktop/phone reviews, safe interaction passes, browser-console diagnostics, responsive overflow checks, and resumable dated reports. Use when documenting UI, reviewing visual regressions, auditing every page, or asked to screenshot all screens.
 ---
 
 # Screenshot skill
@@ -112,13 +112,13 @@ uv run --with playwright python skills/screenshots/scripts/capture_dashboard.py 
   --route recording=/recordings/<recording-id>
 ```
 
-## Expo screens
+## Native mobile screens
 
-The file-based screens are `app/app/index.tsx`, `app/app/diagnostics.tsx`, and `app/app/settings.tsx`. Capture them with Expo’s supported target (`npm run web`, simulator, or device); Playwright can drive the web target, but native-only Bluetooth, audio, share, and permission states must be supplied with fixtures or captured manually on a simulator/device. Include both light and dark themes when visual coverage is the goal.
+The mobile client (`mobile/ios/`) is a native SwiftUI app backed by `mobile/core/` (the legacy Expo app in `app/` has been removed) and is not driven by Playwright. Capture native iOS screens directly on an iOS Simulator or physical iPhone.
 
 ## Review checklist
 
-- Every route in `App.tsx` and every Expo screen has a result.
+- Every route in `App.tsx` has a result.
 - Dynamic routes use valid fixture data.
 - Authenticated and unauthenticated states are intentional.
 - Screenshots use the same viewport, scale, and theme.

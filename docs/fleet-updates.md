@@ -78,5 +78,6 @@ Updating the **hub** restarts the backend — the WebUI briefly disconnects.
   are fine — the unit restart goes through `uv run`).
 - No automatic/scheduled updates — checks and applies are operator-triggered
   (by design for a system doing live audio capture).
-- Mobile app (expo-updates currently disabled) and ESP32 firmware (ESPHome
-  push-flash) are not covered yet.
+- Mobile app (native iOS app is distributed separately via Tailscale HTTPS Ad Hoc
+  OTA / Xcode; see `mobile/README.md`) and ESP32 firmware (ESPHome push-flash) are
+  not covered by fleet updates yet.

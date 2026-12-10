@@ -204,5 +204,5 @@ Simplified wizard flow (with Tailscale):
 - **Discovery latency**: Full Tailnet scan on each `find_service()` call. Fine for startup, not for hot-path requests. Cache results.
 - **No health checking**: minidisc only checks port 28004, not the actual service. Chronicle's `/health` endpoints still needed.
 - **Library maturity**: minidisc describes itself as having "only little mileage." Monitor for issues.
-- **Phone app**: React Native can't use minidisc (Python/Go only). QR code pairing covers this.
+- **Phone app**: The native mobile app (`mobile/`) does not use minidisc (Python/Go only); 1-scan QR code and manual URL pairing cover this.
 - **Large Tailnets**: Full scan is O(N) peers. For small home networks (2-10 devices), this is fine.

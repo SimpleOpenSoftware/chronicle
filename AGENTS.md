@@ -265,16 +265,16 @@ Test services use isolated ports and database:
 **For complete test documentation, see `tests/README.md`**
 
 ### Mobile App Development
+Native iOS SwiftUI shell (`mobile/ios/`) backed by a shared Rust core (`mobile/core/`, exported via UniFFI). See [`mobile/README.md`](mobile/README.md) for Xcode setup and Tailscale HTTPS OTA publishing.
+
 ```bash
-cd app
+# Run shared Rust core tests (Linux or macOS)
+cd mobile/core
+cargo test --all-targets
 
-# Start Expo development server
-npm start
-
-# Platform-specific builds
-npm run android
-npm run ios
-npm run web
+# Build iOS XCFramework + UniFFI Swift bindings and generate Xcode project (macOS)
+cd mobile/core && ./scripts/build-ios.sh
+cd ../ios && xcodegen generate
 ```
 
 ### Additional Services
@@ -695,7 +695,7 @@ tailscale ip -4
 
 ### Package Management
 - **Backend**: Uses `uv` for Python dependency management (faster than pip)
-- **Mobile**: Uses `npm` with React Native and Expo
+- **Mobile**: Shared Rust crate (`mobile/core/`, managed with Cargo + UniFFI) and native SwiftUI iOS app (`mobile/ios/`, generated with XcodeGen)
 - **Containers**: The service lifecycle (`services.py`/`status.py`/service-manager) supports **both Docker and Podman**, selected via `container_engine: docker|podman` in `config/config.yml` (or the `CONTAINER_ENGINE`/`COMPOSE_CMD` env vars). The repo's compose files run unmodified under either engine. For Podman it drives `podman-compose` and needs CDI for GPU. See **[@docs/podman.md](docs/podman.md)** for rootless/GPU setup and migration notes.
 
 ### Testing Strategy
@@ -710,7 +710,8 @@ tailscale ip -4
 
 ### Code Style
 - **Python**: Black formatter with 100-character line length, isort for imports
-- **TypeScript**: Standard React Native conventions
+- **WebUI (TypeScript/React)**: Vite + TypeScript strict mode (`backend/webui/`)
+- **Mobile (Rust/Swift)**: `cargo test --all-targets` for `mobile/core/`, Swift 5.9 / SwiftUI for `mobile/ios/`
 - **Import Guidelines**:
   - In production code, put imports at the top of the file after the docstring
   - Use lazy imports sparingly and only when absolutely necessary for circular import issues

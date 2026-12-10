@@ -168,5 +168,5 @@ Client (Opus) → WebSocket → OmiOpusDecoder → PCM Buffer → WAV Files
 ## Related Services
 
 - **[Chronicle Backend](../../backend/)**: Full-featured backend with transcription and memory
-- **[Mobile App](../../app/)**: React Native client for audio streaming
+- **[Mobile App](../../mobile/)**: Native SwiftUI + Rust client for audio streaming
 - **[Speaker Recognition](../../extras/speaker-recognition/)**: Speaker identification service

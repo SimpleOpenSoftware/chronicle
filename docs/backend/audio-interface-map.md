@@ -9,12 +9,12 @@ test and a deployed trace both exist.
 | WS-CONTROL | first-party clients → backend | removed | generated `ClientControl` JSON | green deployed | `test_audio_protocol_v2.py`; live hello/start/stop trace |
 | WS-MEDIA | first-party clients → backend | removed | atomic binary `MediaEnvelope` | green deployed | `test_audio_v2_ingress.py`; 55/55 live packet ACKs |
 | CONNECTION | socket → client/session lifecycle | cleanup by stable client id | exact `ConnectionId` lease | green | `test_client_connection_lease.py` |
-| IOS-CAPTURE | AVAudioEngine → app transport | PCM base64 map | native Opus `CaptureMediaPacket` | amber: source fix complete, physical retest pending | `test-phone-audio-streaming.cjs`; Expo typecheck; TestFlight/Xcode compile required |
-| ANDROID-CAPTURE | AudioRecord → app transport | PCM base64 map | native Opus `CaptureMediaPacket` | amber: source complete, Gradle/device pending | MediaCodec Opus adapter; Expo typecheck |
+| IOS-CAPTURE | `AVAudioEngine` + `AVAudioConverter` → `mobile/core` | PCM base64 map | native 20 ms Opus `CaptureMediaPacket` + Track A HTTP spool | green deployed | `mobile/core` `cargo test --all-targets`; live iPhone captures |
+| ANDROID-CAPTURE | planned `AudioRecord` → `mobile/core` | PCM base64 map | native Opus via UniFFI Kotlin bindings (`build-android.sh`) | planned | legacy Expo Android shell removed; Rust core bindings ready |
 | WEB-CAPTURE | Web Audio → backend | paired-header PCM | WebCodecs raw Opus packets | green source/build; browser E2E pending | `RecordingContext.test.tsx`; WebUI production build |
-| OMI-NEO | BLE → app/tray → backend | raw Opus via Wyoming | declared 60 ms Opus normalized to canonical frames | amber: source/tests green; physical retest pending | real 60 ms Opus decode; app and shared-client duration tests |
+| OMI-NEO | BLE → `mobile/core` / tray → backend | raw Opus via Wyoming | Omi 20/60 ms + Neo 1 10→20 ms RFC 6716 repacked Opus | green deployed | `mobile/core` framing tests; live multi-hour Omi `3.0.15` & Neo 1 `0.5.7+6` captures |
 | HAVPE | firmware → relay → backend | device-local JSONL/PCM → relay V2 adapter | generated V2 at backend boundary | green source; physical pending | PCM normalizer/raw-Opus round trip; typed button/playback adapter |
-| RECOVERY | external recovery client → backend | inferred bare packets | typed recovered packets | backend supported; removed from Expo live path | `test_audio_durability.py` |
+| RECOVERY | `mobile/core` local spool → backend | inferred bare packets | Track A parallel resumable HTTP `/api/audio/segments` + epoch continuation | green deployed | `mobile/core` resilience tests; live offline/handoff sync verification |
 | DURABLE-REDIS | ingress → persistence | string fields/magic end marker | `CaptureStreamEvent` binary | green V2 producer + persistence consumer | `test_audio_v2_streams.py`, `test_audio_durability.py` |
 | REALTIME-REDIS | ingress → ASR/wake/turns | wildcard string-field streams | typed `CanonicalPcmFrame` | green producer + all three consumers | backend streaming tests; wakeword consumer tests |
 | MONGO-AUDIO | persistence → claims | fixed Opus chunks | retained; stricter domain types | green deployed | live completed session + 1 canonical 1.1 s chunk |
@@ -22,7 +22,7 @@ test and a deployed trace both exist.
 | WAKE | PCM → detector → backend | JSON event | typed `WakeDetection` | pending | — |
 | TURN | committed audio → plugin execution | dict fields/blocking dispatch | typed queued turn | pending | — |
 | VOICE-PROCESSING | voice runtime → bound browser | none | generated `VoiceProcessingUpdate` | source/tests; deployment pending | `test_voice_processing_progress.py`, runtime entrypoint and downlink tests |
-| TTS-DOWNLINK | TTS → response → client | JSON header + WAV | Opus playback packets | green backend; amber native build | `test_playback_audio.py`, `test_audio_v2_downlink.py`, Expo typecheck |
+| TTS-DOWNLINK | TTS → response → client | JSON header + WAV | Opus playback packets | green backend; web/relay | `test_playback_audio.py`, `test_audio_v2_downlink.py` |
 | SCREENPIPE | collector → device input | multipart + generic metadata | typed finite ingest descriptor | pending | — |
 | FILE-IMPORT | UI/API → processing | controller-specific forms | `FiniteAudioIngestPort` | pending | — |
 | ASR-BATCH | backend → ASR service | multipart + dict response | typed request/result | pending | — |
@@ -41,6 +41,18 @@ test and a deployed trace both exist.
 - Historical Mongo Opus chunks and absolute capture clocks remain unchanged.
 
 ## Worklog
+
+### 2026-12-11
+
+- Removed the legacy Expo/React Native app (`app/`) and its EAS/GitHub Actions
+  workflows. The first-party mobile client is now `mobile/` (`mobile/core/` shared
+  Rust crate via UniFFI + `mobile/ios/` native SwiftUI shell).
+- Cut `mobile/core/` over to the two-track Audio V2 path: Track A writes an on-disk
+  Opus spool with mid-recording segment rotation and parallel resumable HTTP sync
+  (`/api/audio/segments`), while Track B streams lean live `/ws/audio` packets.
+- Verified live multi-hour Omi (`3.0.15`, codec `21` 20 ms) and Neo 1 (`0.5.7+6`,
+  codec `20` 10 ms → RFC 6716 20 ms repacked) captures and offline/network-switch
+  recovery against the live server.
 
 ### 2026-09-08
 
@@ -369,3 +381,18 @@ Native rendered sample positions drive Audio V2 credit and completion; bounded
 buffering, Opus pre-skip and final padding stay within the existing playback owner.
 Capture continues independently when a response or voice engagement ends. Platform
 builds and simulated protocol tests are separate from physical-device acceptance.
+
+### 2026-09-04
+
+- Added a source-only VibeVoice ASR Streaming 1.5B provider facade. Audio V2's
+  canonical 16 kHz mono PCM remains unchanged; the ASR-service boundary performs
+  one stateful SoXR conversion to the checkpoint's 24 kHz float32 input. Batch and
+  streaming ASR now share that resampling implementation, and packet-boundary
+  equivalence is covered by a regression test. The facade also maps the upstream
+  speaker/timestamp output into Chronicle's existing generic streaming-provider
+  shape and receives hotwords through a declarative start-message field. A local
+  RTX 3080 deployment reached healthy on port 8773, then an 18-second checked-in
+  16 kHz fixture exercised the published `/stream` socket end to end: ready,
+  incremental hypotheses, two speaker-attributed segments, and a clean final result.
+  This validates the provider seam; the broader STREAMING-ASR typed-event migration
+  in the boundary table remains pending.

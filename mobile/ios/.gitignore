@@ -1,0 +1,7 @@
+Chronicle.xcodeproj/
+Generated/
+Frameworks/
+DerivedData/
+build/
+*.xcworkspace/xcuserdata/
+.DS_Store

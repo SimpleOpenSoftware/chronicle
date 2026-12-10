@@ -70,36 +70,31 @@ If a required check is red, fix it or disclose the exact failures in the notes a
 get an explicit decision to release with them. A green unit-test workflow does not
 imply that the Robot integration suite is green.
 
-### 3. Build the iPhone release
+### 3. Build and distribute the iPhone app
 
-The production iPhone path is TestFlight:
+The legacy Expo/EAS mobile workflows (`ios-testflight.yml`, `ios-ipa-build.yml`,
+`android-apk-build.yml`, `build-all-platforms.yml`) have been removed along with
+`app/`. The native SwiftUI + Rust (`mobile/`) iOS app is currently built from macOS
+with Xcode:
 
-```bash
-gh workflow run ios-testflight.yml \
-  --repo "${REPOSITORY}" \
-  --ref "${RELEASE_BRANCH}"
-gh run watch <run-id> --repo "${REPOSITORY}" --exit-status
-```
-
-This uses the EAS `testflight` profile and submits the build to App Store Connect.
-Success means the build and submit command completed; App Store Connect may still
-show Apple processing afterward. The workflow uses the App Store Connect API key
-stored in EAS; configure or rotate it with `eas credentials --platform ios`
-before releasing.
-
-If the EAS build succeeded but only the Apple submission failed, retry that build
-without incrementing the build number or paying for another build:
-
-```bash
-gh workflow run ios-testflight.yml \
-  --repo "${REPOSITORY}" \
-  --ref "${RELEASE_BRANCH}" \
-  -f build_id="<EAS-build-id>"
-```
-
-Do not use `ios-ipa-build.yml` as release evidence until its internal-distribution
-credentials are configured. It currently requests an ad hoc/internal IPA, which is
-different from the store-distributed TestFlight build.
+1. Bump `CURRENT_PROJECT_VERSION` (and `MARKETING_VERSION` if needed) in
+   `mobile/ios/project.yml`.
+2. Verify the shared Rust core tests pass:
+   ```bash
+   cd mobile/core && cargo test --all-targets
+   ```
+3. Publish a private Ad Hoc Over-the-Air (OTA) build over Tailscale HTTPS:
+   ```bash
+   cd mobile/core
+   ./scripts/publish-ios-ota.sh \
+     --team-id "<YOUR_APPLE_TEAM_ID>" \
+     --base-url "https://<your-host>.ts.net:9451" \
+     --ssh-host "<user>@<your-host>.ts.net" \
+     --notes "Release notes"
+   ```
+   Pass `--skip-rust` when only Swift files changed, or archive and upload to
+   TestFlight from Xcode (`mobile/ios/Chronicle.xcodeproj`) when distributing via
+   App Store Connect. See [`mobile/README.md`](../mobile/README.md) for prerequisites.
 
 ### 4. Publish the GitHub release
 
@@ -135,8 +130,8 @@ gh run list --repo "${REPOSITORY}" --branch "${RELEASE_VERSION}" --limit 10
 - The Docker workflow completed successfully for the release event.
 - Release notes contain the Docker image section added by that workflow.
 - Each versioned GHCR image exists. Do not rely only on the presence of `latest`.
-- The TestFlight workflow completed successfully and its source SHA equals the
-  release tag commit.
+- If the release includes mobile changes, verify the published iOS OTA manifest
+  (`latest.json` / `manifest.plist`) or Xcode archive matches the release commit.
 - The release URL and relevant validation/build URLs are included in the handoff.
 
 ## Current workflow map
@@ -146,8 +141,4 @@ gh run list --repo "${REPOSITORY}" --branch "${RELEASE_VERSION}" --limit 10
 | `python-tests.yml` | Unit-test and coverage evidence |
 | `full-tests-with-api.yml` | Full Robot integration evidence |
 | `speaker-recognition-tests.yml` | Speaker-service integration evidence |
-| `ios-testflight.yml` | Production iPhone build and TestFlight submission |
 | `backend-docker-compose-build.yml` | Versioned and `latest` GHCR images after publication |
-| `ios-ipa-build.yml` | Internal IPA experiment; not a release gate |
-| `android-apk-build.yml` | Standalone APK build; not integrated with semantic-version releases |
-| `build-all-platforms.yml` | Legacy timestamped mobile prerelease path |

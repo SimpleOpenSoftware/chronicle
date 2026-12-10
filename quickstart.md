@@ -192,46 +192,23 @@ Before connecting your phone, make sure everything works:
 
 ## Step 5: Install Chronicle on Your Phone
 
-**No development setup needed - just download and install!**
-
-### Android Users
-1. Go to [GitHub Releases](https://github.com/SimpleOpenSoftware/chronicle/releases)
-2. Find the latest release and download `chronicle-android.apk`
-3. Install APK on your phone:
-   - Enable "Install from unknown sources" in Android settings
-   - Tap the downloaded APK file to install
+Chronicle's native mobile client lives in [`mobile/`](mobile/README.md) (shared Rust core + SwiftUI iOS app; Android shell planned).
 
 ### iPhone Users
-1. Go to [GitHub Releases](https://github.com/SimpleOpenSoftware/chronicle/releases)
-2. Find the latest release and download `chronicle-ios.ipa`
-3. Install using sideloading tool:
-   - **AltStore** (recommended): [altstore.io](https://altstore.io)
-   - **Sideloadly**: [sideloadly.io](https://sideloadly.io)
-
-   *Note: iOS requires sideloading since we're not on App Store yet*
+1. Follow [`mobile/README.md`](mobile/README.md) to build and install from a Mac with Xcode, or install from your own Tailscale HTTPS Over-the-Air (OTA) page published with `mobile/core/scripts/publish-ios-ota.sh`.
+2. Ensure **Tailscale** is running on your iPhone so your Chronicle HTTPS URL (`https://<your-host>.ts.net`) resolves.
 
 ### Configure the App
-1. **First**: Make sure Tailscale is running on your phone
-2. Open Chronicle app
-3. Go to Settings → Backend Configuration
-4. Enter Backend URL: `https://[your-tailscale-ip]`
+1. Open the Chronicle app and tap **Settings** (gear icon).
+2. **Fastest (1-scan QR)**: In the Chronicle WebUI **System** page, generate a **1-Scan Pairing QR**, then tap **Scan QR** (or **QR Photo** for a screenshot) in the iOS app.
+3. **Manual setup**: Enter your server URL (`https://<your-host>.ts.net`), tap **Save URL**, sign in with an API key (`chrn_...`) or email & password, and tap **Test Connection** to verify.
 
-   *Use the same IP as your web dashboard - like `https://100.64.1.5`*
+## Step 6: Connect Your Wearable (Omi or Neo 1)
 
-5. Tap "Test Connection" - should show **green checkmark**
-6. If connection fails, double-check:
-   - Tailscale is running on phone
-   - Same IP as web dashboard
-   - Using `https://` (not `http://`)
-
-## Step 6: Connect Your OMI Device
-
-1. Turn on your OMI/Friend device (make sure it's charged)
-2. Open Chronicle app on your phone
-3. Go to "Devices" tab → "Add New Device"
-4. Follow Bluetooth pairing instructions
-5. Once connected, start a conversation!
-6. **Check your web dashboard** - the conversation should appear there
+1. Turn on your Omi or Neo 1 wearable (make sure it is charged).
+2. Open Chronicle on your iPhone and tap **Connect** / **Scan** to pair over Bluetooth.
+3. Once connected, start a capture (or enable **Auto-start relay on wearable connect** in Settings). Audio streams live over Audio V2 and spools locally whenever you are offline, syncing automatically once back online.
+4. **Check your web dashboard** — conversations and transcripts should appear there.
 
 ## You're Done! 🎉
 
