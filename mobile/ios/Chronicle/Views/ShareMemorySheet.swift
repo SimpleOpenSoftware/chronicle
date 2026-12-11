@@ -73,6 +73,14 @@ struct ShareMemorySheet: View {
             .navigationTitle("Save to Memory")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .principal) {
+                    HStack(spacing: 7) {
+                        ChronicleMark(style: .adaptive)
+                            .frame(width: 19, height: 19)
+                        Text("Save to Memory")
+                            .font(.headline)
+                    }
+                }
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Close") { dismiss() }
                 }

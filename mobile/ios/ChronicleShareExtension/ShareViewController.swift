@@ -103,6 +103,14 @@ private struct ShareExtensionView: View {
             .navigationTitle("Save to Chronicle")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .principal) {
+                    HStack(spacing: 7) {
+                        ChronicleMark(style: .adaptive)
+                            .frame(width: 19, height: 19)
+                        Text("Save to Chronicle")
+                            .font(.headline)
+                    }
+                }
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { onCancel() }
                         .disabled(uploading)

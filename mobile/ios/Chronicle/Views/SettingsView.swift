@@ -400,9 +400,11 @@ struct SettingsView: View {
         let sectionTitle = "App"
         #endif
         return Section(sectionTitle) {
-            HStack {
-                Text("Version")
-                    .foregroundStyle(ChronicleTheme.muted)
+            HStack(spacing: 10) {
+                ChronicleMark(style: .adaptive)
+                    .frame(width: 20, height: 20)
+                Text("Chronicle")
+                    .foregroundStyle(.primary)
                 Spacer()
                 Text(AppUpdateChecker.currentDisplayVersion)
                     .font(.caption.monospacedDigit())

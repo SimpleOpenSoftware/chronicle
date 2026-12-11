@@ -27,7 +27,17 @@ struct ContentView: View {
             .scrollContentBackground(.hidden)
             .background(ChronicleTheme.canvas)
             .navigationTitle("Chronicle")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    ChronicleMark(style: model.isStreaming ? .recording() : .adaptive)
+                        .frame(width: 22, height: 22)
+                }
+                ToolbarItem(placement: .principal) {
+                    Text("Chronicle")
+                        .font(.title3.weight(.bold))
+                        .foregroundStyle(.primary)
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         showSettings = true
