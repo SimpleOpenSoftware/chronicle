@@ -111,10 +111,8 @@ certs/*.crt
 certs/*.key
 certs/*.pem
 
-# Private keys, anywhere in the tree. app/.gitignore already covers *.p8 for
-# the App Store Connect key, but only inside app/ — a copy left at the repo
-# root or in a scratch directory would be committed. This repo is public, so
-# the pattern is repo-wide and unanchored on purpose.
+# Private keys, anywhere in the tree. Keep *.p8/*.p12/*.mobileprovision
+# repo-wide and unanchored so signing keys left in any directory are never committed.
 *.p8
 *.p12
 *.mobileprovision
@@ -179,8 +177,6 @@ extras/openmemory-mcp/data/*
 backend/nginx.conf
 backend/Caddyfile
 
-app/ios/*
-app/android/*
 results
 log.html
 output.xml

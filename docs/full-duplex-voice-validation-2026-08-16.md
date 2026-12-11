@@ -1,5 +1,8 @@
 # Full-Duplex Voice Cutover Validation — 2026-08-16
 
+> [!WARNING]
+> **Historical / Superseded:** This validation report covers the legacy Expo/EAS mobile app (`app/` and `chronicle-duplex-audio`), which has been permanently removed. Chronicle's canonical mobile client is now [`mobile/`](../mobile/README.md) (shared Rust `mobile/core/` + native SwiftUI `mobile/ios/`).
+
 ## Verdict
 
 **AVAILABLE AUTOMATED GATES GREEN — NOT CUTOVER-READY.**

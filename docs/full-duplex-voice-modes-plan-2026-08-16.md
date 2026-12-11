@@ -1,5 +1,8 @@
 # One-Shot Full-Duplex Voice Cutover
 
+> [!WARNING]
+> **Historical / Superseded:** This document describes the legacy Expo/React Native mobile app (`app/` and `chronicle-duplex-audio`), which has been permanently removed. Chronicle's canonical mobile client is now [`mobile/`](../mobile/README.md) (shared Rust `mobile/core/` + native SwiftUI `mobile/ios/`).
+
 **Date:** 2026-08-16
 
 **Branch:** `feature/full-duplex-voice-cutover`

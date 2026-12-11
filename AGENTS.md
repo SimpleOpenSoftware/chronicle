@@ -13,6 +13,8 @@ This supports a comprehensive web dashboard for management.
 
 **❌ No Backward Compatibility**: Do NOT add backward compatibility code unless explicitly requested. This includes fallback logic, legacy field support, or compatibility layers. Always ask before adding backward compatibility - in most cases the answer is no during active development.
 
+**📱 Canonical Mobile Client (`mobile/`)**: `mobile/` (`mobile/core/` shared Rust crate via UniFFI + `mobile/ios/` native SwiftUI app & Share Extension, bundle ID `com.simpleoss.chronicle`) is Chronicle's **only** mobile client. The legacy Expo/React Native `app/` directory, `chronicle-duplex-audio` module, and EAS workflows have been permanently removed — do not reference `app/`, Expo, React Native, or EAS when working on mobile features or builds. See [`mobile/README.md`](mobile/README.md).
+
 ## Local-Only Research Rule
 
 **Do not stage, commit, or push research or experimental material unless the user explicitly authorizes the exact paths.** Treat it as machine-local by default, even when it is untracked and appears useful.
