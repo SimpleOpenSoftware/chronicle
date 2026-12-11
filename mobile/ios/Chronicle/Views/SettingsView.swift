@@ -29,10 +29,12 @@ struct SettingsView: View {
     @State private var showTestWearable = false
     @State private var showWearableControls = false
 
+    #if ENABLE_SELF_HOSTED_OTA
     @State private var checkingUpdates = false
     @State private var latestRelease: AppReleaseManifest?
     @State private var updateStatusMessage: String?
     @State private var updateStatusIsError = false
+    #endif
 
     enum AuthTab: String, CaseIterable, Identifiable {
         case apiKey = "API Key"
@@ -391,8 +393,13 @@ struct SettingsView: View {
     }
 
     private var appUpdateSection: some View {
+        #if ENABLE_SELF_HOSTED_OTA
         let canCheck = !checkingUpdates && AppUpdateChecker.latestJsonURL(forBackendURL: model.backendUrl) != nil
-        return Section("App & Updates") {
+        let sectionTitle = "App & Updates"
+        #else
+        let sectionTitle = "App"
+        #endif
+        return Section(sectionTitle) {
             HStack {
                 Text("Version")
                     .foregroundStyle(ChronicleTheme.muted)
@@ -402,6 +409,7 @@ struct SettingsView: View {
                     .foregroundStyle(ChronicleTheme.muted)
             }
 
+            #if ENABLE_SELF_HOSTED_OTA
             Button {
                 Task { await checkForUpdates() }
             } label: {
@@ -446,12 +454,14 @@ struct SettingsView: View {
                 .font(.caption)
                 .foregroundStyle(updateStatusIsError ? ChronicleTheme.danger : ChronicleTheme.success)
             }
+            #endif
         }
         .listRowBackground(ChronicleTheme.card)
     }
 
     // MARK: - Actions
 
+    #if ENABLE_SELF_HOSTED_OTA
     private func checkForUpdates() async {
         checkingUpdates = true
         updateStatusMessage = nil
@@ -486,6 +496,7 @@ struct SettingsView: View {
             }
         }
     }
+    #endif
 
     private func refreshLogSummary() {
         logSummary = model.currentLogSummary()

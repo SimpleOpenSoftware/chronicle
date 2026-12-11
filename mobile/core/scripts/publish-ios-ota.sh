@@ -124,6 +124,7 @@ xcodebuild \
   -archivePath "$ARCHIVE_PATH" \
   -allowProvisioningUpdates \
   "DEVELOPMENT_TEAM=${TEAM_ID}" \
+  'SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) ENABLE_SELF_HOSTED_OTA' \
   archive
 
 echo "==> Exporting Ad Hoc (release-testing) IPA..."

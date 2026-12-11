@@ -1,5 +1,20 @@
 import Foundation
 
+enum AppUpdateChecker {
+    static var currentVersion: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.0.0"
+    }
+
+    static var currentBuild: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "0"
+    }
+
+    static var currentDisplayVersion: String {
+        "\(currentVersion) (\(currentBuild))"
+    }
+}
+
+#if ENABLE_SELF_HOSTED_OTA
 struct AppReleaseManifest: Decodable, Equatable {
     let version: String
     let build: String
@@ -25,20 +40,8 @@ enum AppUpdateError: LocalizedError {
     }
 }
 
-enum AppUpdateChecker {
+extension AppUpdateChecker {
     static let defaultOtaPort = 9451
-
-    static var currentVersion: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.0.0"
-    }
-
-    static var currentBuild: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "0"
-    }
-
-    static var currentDisplayVersion: String {
-        "\(currentVersion) (\(currentBuild))"
-    }
 
     static func latestJsonURL(forBackendURL raw: String, port: Int = defaultOtaPort) -> URL? {
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -96,3 +99,4 @@ enum AppUpdateChecker {
         return try decoder.decode(AppReleaseManifest.self, from: data)
     }
 }
+#endif

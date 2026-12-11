@@ -90,7 +90,7 @@ Useful flags:
 - `--no-upload` — stage `Chronicle-<version>-<build>.ipa`, `manifest.plist`, `latest.json`, and `index.html` locally under `mobile/ios/build/ota/stage/`.
 - `--remote-dir DIR` — override the target upload directory on the OTA host.
 
-On the iPhone (connected to Tailscale), open the OTA URL in Safari or tap **Check for Updates** in Chronicle **Settings**.
+On the iPhone (connected to Tailscale), open the OTA URL in Safari or tap **Check for Updates** in Chronicle **Settings**. (`publish-ios-ota.sh` passes `-D ENABLE_SELF_HOSTED_OTA`; standard Xcode / TestFlight / App Store builds compile out the in-app OTA updater.)
 
 ---
 

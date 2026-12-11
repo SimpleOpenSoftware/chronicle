@@ -11,7 +11,7 @@ settings:
     SWIFT_VERSION: "5.9"
     CODE_SIGN_STYLE: Automatic
     MARKETING_VERSION: "0.2.0"
-    CURRENT_PROJECT_VERSION: "13"
+    CURRENT_PROJECT_VERSION: "14"
     IPHONEOS_DEPLOYMENT_TARGET: "17.0"
     ENABLE_USER_SCRIPT_SANDBOXING: NO
 
@@ -30,7 +30,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.simpleoss.chronicle
         PRODUCT_NAME: Chronicle
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        TARGETED_DEVICE_FAMILY: "1,2"
+        TARGETED_DEVICE_FAMILY: "1"
         OTHER_LDFLAGS: "$(inherited) -lc++"
     dependencies:
       - framework: Frameworks/ChronicleMobileCoreFFI.xcframework
@@ -59,7 +59,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.simpleoss.chronicle.share
         PRODUCT_NAME: ChronicleShareExtension
         APPLICATION_EXTENSION_API_ONLY: YES
-        TARGETED_DEVICE_FAMILY: "1,2"
+        TARGETED_DEVICE_FAMILY: "1"
         OTHER_LDFLAGS: "$(inherited) -lc++"
     dependencies:
       - framework: Frameworks/ChronicleMobileCoreFFI.xcframework
