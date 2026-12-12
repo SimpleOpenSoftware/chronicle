@@ -1,0 +1,37 @@
+[package]
+name = "chronicle-mobile-core"
+version = "0.2.0"
+edition = "2021"
+description = "Shared Rust core for Chronicle iOS and Android audio relay apps (Audio V2, BLE Opus framing, auth, manual memories)"
+
+[lib]
+name = "chronicle_mobile_core"
+crate-type = ["lib", "staticlib", "cdylib"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+futures-util = "0.3"
+http = "1"
+pbjson = "0.7"
+pbjson-types = "0.7"
+prost = "0.13"
+reqwest = { version = "0.12", default-features = false, features = ["json", "multipart", "rustls-tls-webpki-roots"] }
+ring = "0.17"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+tokio-tungstenite = { version = "0.24", features = ["rustls-tls-webpki-roots"] }
+tracing = "0.1"
+uniffi = { version = "0.28", features = ["tokio", "cli"] }
+url = "2"
+uuid = { version = "1", features = ["v4"] }
+
+[build-dependencies]
+pbjson-build = "0.7"
+prost-build = "0.13"

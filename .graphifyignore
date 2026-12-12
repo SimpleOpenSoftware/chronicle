@@ -35,7 +35,8 @@ Screenshot*
 *.zip
 *.tar.gz
 *qr.png
-app/assets/
+mobile/ios/Chronicle/Assets.xcassets/
+mobile/core/target/
 
 # Loose/generated images that do not document system architecture
 Untitled-*.png

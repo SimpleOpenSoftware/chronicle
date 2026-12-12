@@ -46,8 +46,8 @@ Audio/Images/Data  →  Ingestion  →  Processing  →  Memories
 │                                                       │
 │  ┌──────────────┐    ┌──────────────┐  ┌──────────┐ │
 │  │ Mobile App   │◄──►│   Backend    │◄►│ MongoDB  │ │
-│  │ (React       │    │   (FastAPI)  │  │          │ │
-│  │  Native)     │    │              │  └──────────┘ │
+│  │ (SwiftUI +   │    │   (FastAPI)  │  │          │ │
+│  │  Rust Core)  │    │              │  └──────────┘ │
 │  └──────────────┘    └──────┬───────┘               │
 │                             │                        │
 │  ┌──────────────┐    ┌──────▼───────┐  ┌──────────┐ │
@@ -68,7 +68,7 @@ Audio/Images/Data  →  Ingestion  →  Processing  →  Memories
 |-----------|----------|---------|
 | **Backend** | `backend/` | FastAPI server, audio processing, API |
 | **Web UI** | `backend/webui/` | React dashboard for conversations and memories |
-| **Mobile App** | `app/` | React Native app for OMI device pairing |
+| **Mobile App** | `mobile/` | Native SwiftUI iOS client + shared Rust core (UniFFI) for Omi / Neo 1 wearables and phone mic |
 | **Speaker Recognition** | `extras/speaker-recognition/` | Voice identification service |
 | **ASR Services** | `extras/asr-services/` | Local speech-to-text (Parakeet) |
 | **TTS Services** | `extras/tts/` | Text-to-speech (TADA, Fish Speech, KittenTTS) |
@@ -89,7 +89,7 @@ Chronicle is designed around swappable providers:
 
 ```
 chronicle/
-├── app/                     # React Native mobile app
+├── mobile/                  # Native mobile client (Rust UniFFI core + SwiftUI iOS)
 ├── backends/
 │   ├── advanced/            # Main backend (FastAPI + WebUI)
 │   ├── simple/              # Minimal backend for learning

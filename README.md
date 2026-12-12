@@ -28,7 +28,7 @@ For step-by-step instructions, see the [setup guide](quickstart.md).
 
 ## What's Included
 
-- **Mobile app** for OMI devices via Bluetooth
+- **Mobile app** (`mobile/`): Native iOS SwiftUI client + shared Rust core (`chronicle-mobile-core` via UniFFI) for OMI / Neo 1 Bluetooth wearables and phone mic capture
 - **Backend services** (simple → advanced with full AI features)
 - **Web dashboard** for conversation and memory management
 - **Optional services**: Speaker recognition, offline ASR, wake word, TTS, screen capture
@@ -45,9 +45,9 @@ For step-by-step instructions, see the [setup guide](quickstart.md).
 
 ```
 chronicle/
-├── app/                     # React Native mobile app
-│   ├── app/                # App components and screens
-│   └── plugins/            # Expo plugins
+├── mobile/                  # Native mobile client (Rust UniFFI core + SwiftUI iOS)
+│   ├── core/               # Shared Rust core (two-track Audio V2, BLE framing, spool)
+│   └── ios/                # SwiftUI iOS app + Share Extension
 ├── backends/
 │   ├── advanced/           # Main AI backend (FastAPI)
 │   │   ├── src/           # Backend source code
@@ -81,8 +81,8 @@ chronicle/
 │                                                           │
 │  ┌──────────────┐    ┌──────────────┐   ┌────────────┐ │
 │  │ Mobile App   │◄──►│   Backend    │◄─►│  MongoDB   │ │
-│  │ (React       │    │   (FastAPI)  │   │            │ │
-│  │  Native)     │    │              │   └────────────┘ │
+│  │ (SwiftUI +   │    │   (FastAPI)  │   │            │ │
+│  │  Rust Core)  │    │              │   └────────────┘ │
 │  └──────────────┘    └──────────────┘                   │
 │                            │                             │
 │                            ▼                             │
@@ -139,9 +139,9 @@ uv run python src/backend/main.py
 # Integration tests (needs a .env with API keys)
 ./backend/run-test.sh
 
-# Mobile app
-cd app
-npm start
+# Mobile core tests (see mobile/README.md for iOS Xcode / OTA builds)
+cd mobile/core
+cargo test --all-targets
 ```
 
 See [docs/testing.md](docs/testing.md) for the unit-test lanes and coverage.
